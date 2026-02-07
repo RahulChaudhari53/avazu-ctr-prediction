@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import chi2_contingency, skew, kurtosis
 
-# Setup paths
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data_path = os.path.join(base_dir, 'data', 'train_prepared.csv')
 results_dir = os.path.join(base_dir, 'results')
@@ -18,7 +17,7 @@ def advanced_eda():
     print("Loading prepared data...")
     df = pd.read_csv(data_path)
 
-    # --- PART 1: STATISTICAL DISTRIBUTION PROFILING ---
+    #STATISTICAL DISTRIBUTION PROFILING
     print("\n[1] NUMERICAL DISTRIBUTION ANALYSIS (Skewness & Kurtosis)")
     print("    Hypothesis: Data is highly skewed (Non-Normal), requiring Tree-based models.")
     
@@ -44,7 +43,7 @@ def advanced_eda():
     print("       confirms that standard Linear Regression would fail (Normality Assumption violated).")
     print("       This validates the choice of XGBoost (Non-Parametric).")
 
-    # --- PART 2: INFERENTIAL STATISTICS (Chi-Square Test) ---
+    #INFERENTIAL STATISTICS (Chi-Square Test)
     print("\n[2] HYPOTHESIS TESTING: CONTEXTUAL DEPENDENCE")
     print("    Research Question: Does App Context actually influence Click behavior statistically?")
     print("    H0 (Null): App Category and Clicks are independent (No relationship).")
@@ -69,7 +68,7 @@ def advanced_eda():
     else:
         print("    -> RESULT: Fail to reject Null Hypothesis.")
 
-    # --- PART 3: MULTIVARIATE BEHAVIORAL ANALYSIS (The "Urban Pulse") ---
+    #MULTIVARIATE BEHAVIORAL ANALYSIS (The "Urban Pulse")
     print("\n[3] MULTIVARIATE VISUALIZATION (Time x Day x Click)")
     print("    Generating Heatmap to identify temporal behavioral clusters...")
     
@@ -87,7 +86,7 @@ def advanced_eda():
     plt.savefig(save_path)
     print(f"    -> Saved Heatmap to {save_path}")
 
-    # --- PART 4: VISUAL SIZE IMPACT (Box Plot) ---
+    # VISUAL SIZE IMPACT (Box Plot)
     print("\n[4] VISUAL CONTEXT ANALYSIS")
     print("    Investigating if Ad Size (Pixel Area) correlates with Clicks...")
     

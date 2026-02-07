@@ -2,7 +2,6 @@ import pandas as pd
 import os
 import random
 
-# Define paths
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data_dir = os.path.join(base_dir, 'data')
 train_path = os.path.join(data_dir, 'train.csv')

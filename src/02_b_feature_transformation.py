@@ -11,7 +11,7 @@ def transform_features():
     print("Loading cleaned data...")
     df = pd.read_csv(input_path)
 
-    # --- 1. TEMPORAL PARSING (The "Urban Routine" Signal) ---
+    # TEMPORAL PARSING (The "Urban Routine" Signal) ---
     print("\n[1] TEMPORAL FEATURE ENGINEERING")
     # Format is YYMMDDHH
     df['hour_str'] = df['hour'].astype(str)
@@ -26,7 +26,7 @@ def transform_features():
     df.drop(['hour', 'hour_str'], axis=1, inplace=True)
     print(f"Created 'hour_of_day' and 'day_of_week'. Dropped raw 'hour'.")
 
-    # --- 2. INTERACTION FEATURES (The "Complex Behavior" Signal) ---
+    # INTERACTION FEATURES (The "Complex Behavior" Signal)
     print("\n[2] CREATING INTERACTION FEATURES")
     print("Combining columns to capture non-linear context...")
     
@@ -38,14 +38,18 @@ def transform_features():
     df['app_x_site'] = df['app_category'] + '_' + df['site_category']
     print("Created 'app_x_site' (App Category x Site Category)")
 
-    # --- 3. SIZE & PIXEL CALCULATIONS ---
+    # SIZE & PIXEL CALCULATIONS
     print("\n[3] VISUAL CONTEXT")
     # C15 is width, C16 is height. 
     # Create 'pixel_area' to see if "Big Ads" get more clicks.
     df['pixel_area'] = df['C15'] * df['C16']
-    print("Created 'pixel_area' (C15 * C16).")
+    
 
-    # --- 4. SAVE ---
+    df['pixel_area_bin'] = pd.cut(df['pixel_area'], bins=5, labels=False)
+    
+    df.drop(['C15', 'C16', 'pixel_area'], axis=1, inplace=True)
+    print("Created 'pixel_area_bin' (Binned). Dropped raw C15/C16/pixel_area.")
+
     print(f"\n[4] SAVING PREPARED DATA")
     print(f"Final Shape: {df.shape}")
     df.to_csv(output_path, index=False)

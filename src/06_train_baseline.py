@@ -23,7 +23,7 @@ def train_baseline():
     X_test = joblib.load(os.path.join(processed_dir, 'X_test.pkl'))
     y_test = joblib.load(os.path.join(processed_dir, 'y_test.pkl'))
 
-    # --- 1. MODEL PIPELINE ---
+    # MODEL PIPELINE 
     # Thesis Note: Linear models requires Scaling (StandardScaler) 
     # to treat all features (0-23 hours vs 0-5000 frequencies) equally.
     print("\n[1] Initializing Pipeline (Scaler + LogReg)...")
@@ -41,11 +41,11 @@ def train_baseline():
         )
     )
 
-    # --- 2. TRAINING ---
+    # TRAINING
     print("[2] Training Model (This measures linear relationships)...")
     pipeline.fit(X_train, y_train)
 
-    # --- 3. EVALUATION ---
+    # EVALUATION
     print("\n[3] EVALUATION (Test Set)")
     y_pred_prob = pipeline.predict_proba(X_test)[:, 1]
     y_pred = pipeline.predict(X_test)
@@ -59,7 +59,7 @@ def train_baseline():
     print("\n    Classification Report:")
     print(classification_report(y_test, y_pred, target_names=['No Click', 'Click']))
 
-    # --- 4. SAVE ---
+    # SAVE 
     print("[4] Saving Model...")
     joblib.dump(pipeline, os.path.join(models_dir, 'logistic_model.pkl'))
     print("    -> Baseline saved successfully.")

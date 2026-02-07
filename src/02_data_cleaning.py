@@ -12,7 +12,7 @@ def clean_data():
     df = pd.read_csv(input_path)
     initial_rows = len(df)
 
-    # --- 1. HANDLING REDUNDANCY (Dissertation Insight) ---
+    # HANDLING REDUNDANCY (Dissertation Insight)
     print("\n[1] FEATURE SELECTION (Based on Profiling)")
     # We found app_id perfectly predicts app_domain
     print("Dropping 'app_domain' (Redundant with app_id).")
@@ -22,7 +22,7 @@ def clean_data():
     print("Dropping 'id' (Non-predictive).")
     df.drop('id', axis=1, inplace=True)
 
-    # --- 2. OUTLIER DETECTION (Bot Filtering) ---
+    # OUTLIER DETECTION (Bot Filtering) 
     print("\n[2] OUTLIER DETECTION (Bot Filtering)")
     # Logic: An IP address appearing > 1000 times in a small sample 
     # is statistically likely to be a non-human script/crawler.
@@ -39,7 +39,7 @@ def clean_data():
     
     print(f"Removed {removed} rows ({removed/initial_rows:.2%}) of likely bot traffic.")
 
-    # --- 3. HANDLING MISSING VALUES ---
+    # HANDLING MISSING VALUES 
     # Avazu doesn't have standard NaNs usually, but let's be safe
     print("\n[3] HANDLING MISSING VALUES")
     null_counts = df_clean.isnull().sum().sum()
@@ -49,7 +49,7 @@ def clean_data():
     else:
         print("No standard missing values found.")
 
-    # --- 4. SAVE ---
+    # SAVE
     print(f"\n[4] SAVING CLEANED DATA")
     print(f"Final Shape: {df_clean.shape}")
     df_clean.to_csv(output_path, index=False)

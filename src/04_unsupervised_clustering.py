@@ -23,7 +23,7 @@ def run_clustering():
     
     print(f"Analyzing sub-sample of {len(df)} users for segmentation logic.")
 
-    # --- 1. DATA PREP FOR CLUSTERING ---
+    # DATA PREP FOR CLUSTERING
     # Clustering implies distance. We need numbers only.
     # We select 'Behavioral' features to find Behavioral Segments.
     features = ['hour_of_day', 'day_of_week', 'device_type', 'C15', 'C16', 'banner_pos']
@@ -41,7 +41,7 @@ def run_clustering():
     scaler = StandardScaler()
     X_scaled = scaler.fit_transform(X)
 
-    # --- 2. K-MEANS CLUSTERING ---
+    # K-MEANS CLUSTERING 
     # We arbitrarily choose k=3 to find "Low", "Med", "High" value groups
     print("\n[1] Running K-Means Clustering (k=3)...")
     kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
@@ -59,8 +59,7 @@ def run_clustering():
     print("       One cluster should have a higher Click Rate than others.")
     print("       This represents our 'High Value Target' found purely by math.")
 
-    # --- 3. PCA VISUALIZATION (Dimensionality Reduction) ---
-    # Lesson 6 Requirement: "Techniques like PCA..."
+    # -PCA VISUALIZATION (Dimensionality Reduction)
     print("\n[2] Performing PCA (Principal Component Analysis)...")
     pca = PCA(n_components=2)
     components = pca.fit_transform(X_scaled)

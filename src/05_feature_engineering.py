@@ -17,16 +17,17 @@ def engineer_features():
     print("Loading prepared data...")
     df = pd.read_csv(input_path)
 
-    # --- 1. DEFINE COLUMNS TO ENCODE ---
+    # DEFINE COLUMNS TO ENCODE 
     cat_cols = [
         'site_id', 'site_domain', 'site_category', 
         'app_id', 'app_category', 
         'device_id', 'device_ip', 'device_model',
         'device_x_app', 'app_x_site',
+        'pixel_area_bin', # Treat the bin as a category (Frequency Encode it)
         'C14', 'C17', 'C19', 'C20', 'C21'
     ]
 
-    # --- 2. FREQUENCY ENCODING ---
+    # FREQUENCY ENCODING 
     print("\n[1] Applying Frequency Encoding...")
     for col in cat_cols:
         if col in df.columns:
@@ -34,7 +35,7 @@ def engineer_features():
             df[col + '_freq'] = df[col].map(freqs)
             df.drop(col, axis=1, inplace=True)
 
-    # --- 3. CLEAN UP & OPTIMIZATION (The Micro-Improvements) ---
+    # CLEAN UP & OPTIMIZATION (The Micro-Improvements)
     print("\n[2] Final Optimization...")
     
     # Drop leftover strings
@@ -59,7 +60,7 @@ def engineer_features():
     joblib.dump(feature_names, os.path.join(processed_dir, 'feature_names.pkl'))
     print("    -> Feature names saved (Safety Net).")
 
-    # --- 4. TRAIN / TEST SPLIT ---
+    # TRAIN / TEST SPLIT 
     print("\n[3] Splitting Data (80% Train / 20% Test)...")
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42, stratify=y

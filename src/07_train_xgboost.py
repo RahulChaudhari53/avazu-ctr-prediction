@@ -5,25 +5,24 @@ import numpy as np
 from xgboost import XGBClassifier
 from sklearn.metrics import roc_auc_score, log_loss, classification_report, f1_score
 
-# ------------------- Setup Paths -------------------
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 processed_dir = os.path.join(base_dir, 'data', 'processed')
 models_dir = os.path.join(base_dir, 'models')
 
-# ------------------- Training Function -------------------
+# TRAINING FUNCTIONS
 def train_xgboost():
     print("================================================================")
     print("   PHASE 7b: CHAMPION MODEL TRAINING (XGBOOST)")
     print("================================================================")
     
-    # ------------------- Load Data -------------------
+    # Load Data 
     print("Loading training data...")
     X_train = joblib.load(os.path.join(processed_dir, 'X_train.pkl'))
     y_train = joblib.load(os.path.join(processed_dir, 'y_train.pkl'))
     X_test = joblib.load(os.path.join(processed_dir, 'X_test.pkl'))
     y_test = joblib.load(os.path.join(processed_dir, 'y_test.pkl'))
 
-    # ------------------- 1. Configure Model -------------------
+    # Configure Model 
     print("\n[1] Configuring XGBoost (Gradient Boosted Trees)...")
     model = XGBClassifier(
         n_estimators=300,
@@ -33,16 +32,16 @@ def train_xgboost():
         colsample_bytree=0.8,
         scale_pos_weight=5,
         eval_metric='logloss',
-        use_label_encoder=False,  # Optional; ignored in recent versions
+        use_label_encoder=False,
         random_state=42,
         n_jobs=-1
     )
 
-    # ------------------- 2. Train Model -------------------
+    #  2. Train Model 
     print("[2] Training Model (Capturing Non-Linear Relationships)...")
     model.fit(X_train, y_train)
 
-    # ------------------- 3. Evaluate -------------------
+    #  Evaluate 
     print("\n[3] EVALUATION (Test Set)")
     y_pred_prob = model.predict_proba(X_test)[:, 1]
 
@@ -55,7 +54,7 @@ def train_xgboost():
     lift = ((auc - baseline_auc) / baseline_auc) * 100
     print(f"\n    -> PERFORMANCE LIFT: +{lift:.2f}% over Baseline.")
 
-    # ------------------- 4. Find Optimal Threshold -------------------
+    # Find Optimal Threshold 
     thresholds = np.arange(0.1, 0.9, 0.01)
     f1_scores = []
 
@@ -72,7 +71,7 @@ def train_xgboost():
     print("\n    Classification Report (Threshold Adjusted):")
     print(classification_report(y_test, y_pred_final, target_names=['No Click', 'Click']))
 
-    # ------------------- 5. Save Model -------------------
+    # Save Model 
     print("[4] Saving Champion Model...")
     joblib.dump({
         'model': model,
@@ -80,6 +79,6 @@ def train_xgboost():
     }, os.path.join(models_dir, 'xgboost_model.pkl'))
     print("    -> Model + threshold saved successfully.")
 
-# ------------------- Run Script -------------------
+# Run Script 
 if __name__ == "__main__":
     train_xgboost()
